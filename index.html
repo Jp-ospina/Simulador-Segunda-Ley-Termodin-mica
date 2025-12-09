@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador: Segunda Ley de la Termodinámica</title>
+    <link rel="stylesheet" href="index.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/p5.js"></script>
+    <script src="index.js" defer></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Simulador de la Segunda Ley de la Termodinámica</h1>
+            <p class="subtitle"> Universidad Distrital Francisco José de Caldas</p>
+            <p class="subtitle">Por: Marat A. Acevedo, Daniel S. Ariza, Juan P. Ospina.</p>
+            </p>
+        </header>
+        
+        <main>
+            <div class="content-wrapper">
+                <div class="theory-panel">
+                    <h2>La Segunda Ley de la Termodinámica</h2>
+                    <p>"El segundo postulado de la Termodinámica hace referencia al estudio del equilibrio termodinámico considerado como una manifestación especial del estado interno del sistema." A. F. Tejerina</p>
+                    
+                    <div class="law-statement">
+                        <h3>Enunciado de Clausius</h3>
+                        <p>"Es imposible construir una máquina cíclica cuyo único resultado sea el pasar energía en forma de calor de una fuente fría a otra caliente."</p>
+                    </div>
+                    
+                    <div class="law-statement">
+                        <h3>Enunciado de Kelvin-Planck</h3>
+                        <p>"No es posible un proceso cuyo único resultado sea la absorción de calor de una fuente y la conversión de este calor en trabajo."</p>
+                    </div>
+                    
+                    <p>Esta simulación permite experimentar con la transferencia de calor entre dos cuerpos a diferentes temperaturas, observando cómo el calor fluye del cuerpo más caliente al más frío hasta alcanzar el equilibrio térmico; 
+                        además, también se podrá experimentar con máquinas térmicas como el motor Stirling, también llamado motor de combustión externa, opera mediante la compresión y expansión cíclica de un gas a diferentes temperaturas.
+                    </p>
+                </div>
+                
+                <div class="experiments-section">
+                    <h2>Experimentos</h2>
+                    <p>Selecciona un experimento para explorar diferentes aspectos de la segunda ley:</p>
+                    
+                    <div class="file-buttons">
+                        <div class="file-btn" id="exp1" data-exp="1">
+                            <div class="file-icon">🌡️</div>
+                            <div class="file-content">
+                                <h3>Transferencia de Calor</h3>
+                                <p>Calienta o enfría los bloques y obsérvalos interactuar</p>
+                            </div>
+                        </div>
+                        
+                        <div class="file-btn" id="exp2" data-exp="2">
+                            <div class="file-icon">🧪</div>
+                            <div class="file-content">
+                                <h3>Motor Stirling</h3>
+                                <p>Haz funcionar un motor térmico con una fuente de calor</p>
+                            </div>
+                        </div>
+                        
+                        <div class="file-btn" id="exp3" data-exp="3">
+                            <div class="file-icon">❄️</div>
+                            <div class="file-content">
+                                <h3>Ciclo de Carnot</h3>
+                                <p>Compara ciclos térmicos ideales vs reales</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="simulation-panel" id="simulation-panel">
+                <div id="experiment-title-container">
+                    <h2 id="experiment-title">Transferencia de Calor entre Bloques</h2>
+                    <p id="experiment-description">Calienta o enfría los bloques y obsérvalos interactuar para ver cómo fluye el calor del más caliente al más frío.</p>
+                </div>
+                
+                <div id="simulation-container"></div>
+                
+                <div class="controls">
+                    <!-- Experiment 1 Metrics -->
+                    <div class="temperature-readings" id="exp1-metrics">
+                        <div class="temp-reading">
+                            <span class="temp-label">Bloque A (T₁):</span>
+                            <span id="temp1" class="temp-value">350 K</span>
+                        </div>
+                        <div class="temp-reading">
+                            <span class="temp-label">Bloque B (T₂):</span>
+                            <span id="temp2" class="temp-value">250 K</span>
+                        </div>
+                        <div class="temp-reading">
+                            <span class="temp-label">Entropía del sistema:</span>
+                            <span id="entropy" class="temp-value">0.00</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Experiment 2 Metrics -->
+                    <div class="temperature-readings" id="exp2-metrics" style="display: none;">
+                        <div class="temp-reading">
+                            <span class="temp-label">Tiempo de funcionamiento:</span>
+                            <span id="engine-time" class="temp-value">0.0 s</span>
+                        </div>
+                        <div class="temp-reading">
+                            <span class="temp-label">Velocidad del motor:</span>
+                            <span id="engine-speed" class="temp-value">0.0 rpm</span>
+                        </div>
+                        <div class="temp-reading">
+                            <span class="temp-label">Calor de entrada (Q₁):</span>
+                            <span id="heat-input" class="temp-value">0.00 J</span>
+                        </div>
+                        <div class="temp-reading">
+                            <span class="temp-label">Trabajo realizado (W):</span>
+                            <span id="work-output" class="temp-value">0.00 J</span>
+                        </div>
+                        <div class="temp-reading">
+                            <span class="temp-label">Calor de salida (Q₂):</span>
+                            <span id="heat-output" class="temp-value">0.00 J</span>
+                        </div>
+                        <div class="temp-reading">
+                            <span class="temp-label">Eficiencia (η):</span>
+                            <span id="engine-efficiency" class="temp-value">0.0 %</span>
+                        </div>
+                        <div class="temp-reading">
+                            <span class="temp-label">Temperatura caliente:</span>
+                            <span id="hot-temp" class="temp-value">300 K</span>
+                        </div>
+                        <div class="temp-reading">
+                            <span class="temp-label">Temperatura fría:</span>
+                            <span id="cold-temp" class="temp-value">280 K</span>
+                        </div>
+                        <div class="temp-reading">
+                            <span class="temp-label">Variación de entropía (ΔS):</span>
+                            <span id="engine-entropy" class="temp-value">0.000 J/K</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Experiment 3 Metrics -->
+                    <div class="temperature-readings" id="exp3-metrics" style="display: none;">
+                        <div class="temp-reading">
+                            <span class="temp-label">Eficiencia Ideal:</span>
+                            <span id="ideal-efficiency" class="temp-value">100%</span>
+                        </div>
+                        <div class="temp-reading">
+                            <span class="temp-label">Eficiencia Real:</span>
+                            <span id="real-efficiency" class="temp-value">0.0%</span>
+                        </div>
+                        <div class="temp-reading">
+                            <span class="temp-label">Trabajo Ideal:</span>
+                            <span id="ideal-work" class="temp-value">0 J</span>
+                        </div>
+                        <div class="temp-reading">
+                            <span class="temp-label">Trabajo Real:</span>
+                            <span id="real-work" class="temp-value">0 J</span>
+                        </div>
+                        <div class="temp-reading">
+                            <span class="temp-label">Temperatura Caliente:</span>
+                            <span id="cycle-hot-temp" class="temp-value">500 K</span>
+                        </div>
+                        <div class="temp-reading">
+                            <span class="temp-label">Temperatura Fría:</span>
+                            <span id="cycle-cold-temp" class="temp-value">300 K</span>
+                        </div>
+                        <div class="temp-reading">
+                            <span class="temp-label">Entropía del sistema:</span>
+                            <span id="cycle-entropy" class="temp-value">0%</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Status Indicator -->
+                    <div class="status-indicator" id="status-indicator">
+                        <span id="status-text">Selecciona un experimento para comenzar</span>
+                    </div>
+                    
+                    <div class="control-buttons">
+                        <button id="reset-btn" class="control-btn">Reiniciar Simulación</button>
+                        <button id="help-btn" class="control-btn">Instrucciones</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <footer>
+            <p>Simulador creado para Física - Segunda Ley de la Termodinámica</p>
+        </footer>
+    </div>
+    
+    <!-- Modal de instrucciones -->
+    <div id="instructions-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Instrucciones de Uso</h2>
+            <ul>
+                <li><strong>Experimento 1 - Transferencia de Calor:</strong> Arrastra los bloques para ponerlos en contacto. Usa 🔥 para calentar y ❄️ para enfriar.</li>
+                <li><strong>Experimento 2 - Motor Stirling:</strong> Arrastra la llama 🔥 hacia el intercambiador caliente (izquierda) para hacer funcionar el motor.</li>
+                <li><strong>Experimento 3 - Ciclo de Carnot:</strong> Arrastra la llama 🔥 hacia los focos calientes de ambos ciclos. Observa cómo el ciclo ideal convierte todo el calor en trabajo, mientras el ciclo real tiene calor residual.</li>
+                <li><strong>Observa:</strong> La entropía del sistema siempre aumenta en procesos reales, de acuerdo con la segunda ley de la termodinámica.</li>
+            </ul>
+            <p>La simulación ilustra cómo el calor fluye naturalmente de cuerpos calientes a fríos, nunca al revés, y cómo ningún motor térmico real puede ser 100% eficiente.</p>
+        </div>
+    </div>
+</body>
+</html>
